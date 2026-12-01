@@ -1,0 +1,33 @@
+version: 2.1
+
+jobs:
+  build-test:
+    machine:
+      image: ubuntu-2404:current
+    steps:
+      - checkout
+      - run:
+          name: Crear .env de prueba desde el ejemplo
+          command: cp .env.example .env
+      - run:
+          name: Construir los servicios
+          command: docker compose build
+      - run:
+          name: Levantar servicios para la prueba
+          command: docker compose -p ci -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+      - run:
+          name: Prueba de comunicacion app y db
+          command: sh tests/test_comunicacion.sh
+      - run:
+          name: Mostrar logs
+          when: always
+          command: docker compose -p ci -f docker-compose.yml -f docker-compose.ci.yml logs --tail=30
+      - run:
+          name: Bajar servicios
+          when: always
+          command: docker compose -p ci -f docker-compose.yml -f docker-compose.ci.yml down -v
+
+workflows:
+  ci:
+    jobs:
+      - build-test
