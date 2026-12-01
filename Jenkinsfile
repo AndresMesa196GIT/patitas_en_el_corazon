@@ -22,6 +22,14 @@ pipeline {
                     sh 'cp "$ENV_FILE" .env'
                     sh 'docker compose build'
                 }
+                sh '''
+                    COMMIT=$(git rev-parse --short HEAD)
+                    for s in app db; do
+                      docker tag patitas-pipeline-$s patitas-$s:$BUILD_NUMBER
+                      docker tag patitas-pipeline-$s patitas-$s:$COMMIT
+                    done
+                    docker images | grep -E "patitas-(app|db)"
+                '''
             }
         }
 
