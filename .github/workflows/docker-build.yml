@@ -56,10 +56,10 @@ jobs:
         run: |
           TAG=${GITHUB_SHA::7}
           docker build -t ghcr.io/andresmesa196git/patitas-app:$TAG -t ghcr.io/andresmesa196git/patitas-app:latest ./app
-          docker push --all-tags ghcr.io/andresmesa196git/patitas-app
+          for i in 1 2 3 4; do docker push --all-tags ghcr.io/andresmesa196git/patitas-app && break || { echo "Reintento $i"; sleep 20; }; done
 
       - name: Construir y publicar la imagen de la base de datos
         run: |
           TAG=${GITHUB_SHA::7}
           docker build -t ghcr.io/andresmesa196git/patitas-db:$TAG -t ghcr.io/andresmesa196git/patitas-db:latest ./db
-          docker push --all-tags ghcr.io/andresmesa196git/patitas-db
+          for i in 1 2 3 4; do docker push --all-tags ghcr.io/andresmesa196git/patitas-db && break || { echo "Reintento $i"; sleep 20; }; done
