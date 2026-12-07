@@ -60,3 +60,5 @@ docker compose down -v     # apaga y borra el volumen
 
 El sitio web estático parte del repositorio [AndresMantilla763/patitas_en_el_corazon](https://github.com/AndresMantilla763/patitas_en_el_corazon). 
 La contenerización, la API, la base de datos, Docker Compose y GitHub Actions son trabajo propio.
+
+Prueba del video de la entrega final.
