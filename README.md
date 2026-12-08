@@ -62,3 +62,5 @@ El sitio web estático parte del repositorio [AndresMantilla763/patitas_en_el_co
 La contenerización, la API, la base de datos, Docker Compose y GitHub Actions son trabajo propio.
 
 Prueba del video de la entrega final.
+
+Segunda prueba del video.
